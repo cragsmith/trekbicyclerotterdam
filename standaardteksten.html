@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standaard Teksten Werkplaats</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<!-- VERSION 3.11 - klantcommunicatie: afspraakbevestiging / vertraging -->
+<!-- VERSION 3.12 - werkbon tabs en bekabeling -->
 
 <style>
 body {
@@ -446,6 +446,19 @@ body {
     accent-color: var(--red);
 }
 
+
+/* v3.12 — tabs binnen bestaande kolomhoogte */
+.workorder-inner > .middle-column .extra-options {
+    display: flex; flex-direction: column; padding: 0; overflow: hidden;
+}
+.work-tabs { display: flex; flex: 0 0 auto; background: #e8e8e8; border-bottom: 1px solid var(--border); }
+.work-tabs button { flex: 1; width: auto; height: 36px; margin: 0; border: 0; border-radius: 0; background: #e8e8e8; color: #222; border-bottom: 3px solid transparent; }
+.work-tabs button[aria-selected="true"] { background: white; border-bottom-color: var(--red); }
+.work-tabs button:hover { background: #ddd; color: #111; }
+.work-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 15px; }
+.work-panel[hidden] { display: none; }
+.work-panel > .extra-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
 </style>
 </head>
 
@@ -461,6 +474,11 @@ body {
 <div class="workorder-group"><div class="group-label">WERKBON</div><div class="workorder-inner">
 <div class="middle-column">
 <div class="extra-options">
+<div class="work-tabs" role="tablist" aria-label="Uitgevoerd werk">
+<button type="button" id="tabMaintenance" role="tab" aria-selected="true" aria-controls="panelMaintenance" onclick="switchWorkTab('Maintenance')">Items 1</button>
+<button type="button" id="tabCables" role="tab" aria-selected="false" aria-controls="panelCables" tabindex="-1" onclick="switchWorkTab('Cables')">Items 2</button>
+</div>
+<div class="work-panel" id="panelMaintenance" role="tabpanel" aria-labelledby="tabMaintenance">
 
 <div class="extra-section">
 <div class="extra-section-title">Servicebeurt</div>
@@ -510,6 +528,16 @@ body {
 
 
 
+</div>
+<div class="work-panel" id="panelCables" role="tabpanel" aria-labelledby="tabCables" hidden>
+<div class="extra-section"><div class="axle-grid">
+<div class="extra-section-title">Bekabeling</div><div class="axle-heading">V</div><div class="axle-heading">A</div>
+<div>Shift binnenkabel</div><input type="checkbox" id="shiftInnerFront" aria-label="Shift binnenkabel V" onchange="updateCableSelection(this)"><input type="checkbox" id="shiftInnerRear" aria-label="Shift binnenkabel A" onchange="updateCableSelection(this)">
+<div>Shift kabelmantel</div><input type="checkbox" id="shiftOuterFront" aria-label="Shift kabelmantel V" onchange="updateCableSelection(this)"><input type="checkbox" id="shiftOuterRear" aria-label="Shift kabelmantel A" onchange="updateCableSelection(this)">
+<div>Rem binnenkabel</div><input type="checkbox" id="brakeInnerFront" aria-label="Rem binnenkabel V" onchange="updateCableSelection(this)"><input type="checkbox" id="brakeInnerRear" aria-label="Rem binnenkabel A" onchange="updateCableSelection(this)">
+<div>Rem kabelmantel</div><input type="checkbox" id="brakeOuterFront" aria-label="Rem kabelmantel V" onchange="updateCableSelection(this)"><input type="checkbox" id="brakeOuterRear" aria-label="Rem kabelmantel A" onchange="updateCableSelection(this)">
+</div></div>
+</div>
 </div>
 <button class="reset-button" onclick="location.reload()">↻ Reset pagina</button>
 </div>
@@ -688,6 +716,58 @@ const serviceLevel2Text = `Servicebeurt Niveau 2 uitgevoerd:
 - Bandenspanning gecontroleerd
 - Alle bouten en moeren aangetrokken op het juiste aandraaimoment`;
 
+function switchWorkTab(name) {
+    for (const tab of ["Maintenance", "Cables"]) {
+        const active = tab === name;
+        document.getElementById("panel" + tab).hidden = !active;
+        const button = document.getElementById("tab" + tab);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+    }
+}
+
+document.querySelector(".work-tabs").addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const name = event.key === "Home" ? "Maintenance" : event.key === "End" ? "Cables" :
+        document.getElementById("tabMaintenance").getAttribute("aria-selected") === "true" ? "Cables" : "Maintenance";
+    switchWorkTab(name);
+    document.getElementById("tab" + name).focus();
+});
+
+function updateCableSelection(input) {
+    if (input.id.includes("Outer") && input.checked) {
+        document.getElementById(input.id.replace("Outer", "Inner")).checked = true;
+    } else if (input.id.includes("Inner") && !input.checked) {
+        document.getElementById(input.id.replace("Inner", "Outer")).checked = false;
+    }
+    updatePreview();
+}
+
+function getCableWorkLines() {
+    const lines = [];
+    for (const type of ["shift", "brake"]) {
+        const shift = type === "shift";
+        const prefix = shift ? "Shift" : "Rem";
+        const state = side => document.getElementById(type + "Outer" + side).checked ? 2 :
+            document.getElementById(type + "Inner" + side).checked ? 1 : 0;
+        const front = state("Front"), rear = state("Rear");
+        const add = (level, side) => {
+            const both = side === "Both";
+            const parts = level === 2 ? (both ? "binnenkabels en kabelmantels" : "binnenkabel en kabelmantel") : "binnenkabel";
+            const position = shift ? (both ? "voor én achterderailleur" : side === "Front" ? "voorderailleur" : "achterderailleur") : (both ? "voor- en achterrem" : side === "Front" ? "voorrem" : "achterrem");
+            const adjustment = shift ? (both ? "derailleurs" : "derailleur") : (both ? "remmen" : "rem");
+            lines.push(`- ${prefix} ${parts} vervangen ${position}, ${adjustment} afgesteld.`);
+        };
+        if (front && front === rear) add(front, "Both");
+        else {
+            if (front) add(front, "Front");
+            if (rear) add(rear, "Rear");
+        }
+    }
+    return lines;
+}
+
 function getExtraWorkLines() {
     const lines = [];
 
@@ -729,6 +809,7 @@ function getExtraWorkLines() {
         lines.push("- SRAM remklauw service: Remklauwen gereinigd, pistons vrij gewerkt en gereset, remleidingen ontlucht, remblokken vervangen, remklauwen uitgelijnd, remblokken ingeremd op rollerbank.");
     }
 
+    lines.push(...getCableWorkLines());
     return lines;
 }
 
