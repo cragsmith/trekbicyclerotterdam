@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standaard Teksten Werkplaats</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<!-- VERSION 3.15 - E-bike aparte sectie -->
+<!-- VERSION 3.16 - SP1, SP2, SP3 en vijf tabs -->
 
 <style>
 body {
@@ -459,6 +459,16 @@ body {
 .work-panel[hidden] { display: none; }
 .work-panel > .extra-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
+
+/* v3.16 — servicepakketten */
+.work-tabs button { min-width: 0; white-space: nowrap; font-size: 13px; }
+.work-tabs button[data-package-selected="true"]::after {
+    content: "✓"; color: var(--red); margin-left: 4px; font-size: 11px;
+}
+.service-package-title { font-weight: bold; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #e5e5e5; }
+.service-package-items .extra-option { align-items: flex-start; margin: 8px 0; }
+.service-package-items .extra-option input { margin-top: 3px; flex: 0 0 auto; }
+
 </style>
 </head>
 
@@ -475,30 +485,71 @@ body {
 <div class="middle-column">
 <div class="extra-options">
 <div class="work-tabs" role="tablist" aria-label="Uitgevoerd werk">
-<button type="button" id="tabMaintenance" role="tab" aria-selected="true" aria-controls="panelMaintenance" onclick="switchWorkTab('Maintenance')">Items 1</button>
+<button type="button" id="tabSP1" role="tab" aria-selected="true" aria-controls="panelSP1" tabindex="0" onclick="switchWorkTab('SP1')">SP1</button>
+<button type="button" id="tabSP2" role="tab" aria-selected="false" aria-controls="panelSP2" tabindex="-1" onclick="switchWorkTab('SP2')">SP2</button>
+<button type="button" id="tabSP3" role="tab" aria-selected="false" aria-controls="panelSP3" tabindex="-1" onclick="switchWorkTab('SP3')">SP3</button>
+<button type="button" id="tabMaintenance" role="tab" aria-selected="false" aria-controls="panelMaintenance" tabindex="-1" onclick="switchWorkTab('Maintenance')">Items 1</button>
 <button type="button" id="tabCables" role="tab" aria-selected="false" aria-controls="panelCables" tabindex="-1" onclick="switchWorkTab('Cables')">Items 2</button>
 </div>
-<div class="work-panel" id="panelMaintenance" role="tabpanel" aria-labelledby="tabMaintenance">
-
-<div class="extra-section">
-<div class="extra-section-title">Servicebeurt</div>
-<label class="extra-option"><input type="checkbox" id="serviceLevel1" onchange="selectServiceLevel(1)"><span>Servicebeurt Niveau 1</span></label>
-<label class="extra-option"><input type="checkbox" id="serviceLevel2" onchange="selectServiceLevel(2)"><span>Servicebeurt Niveau 2</span></label>
+<div class="work-panel" id="panelSP1" role="tabpanel" aria-labelledby="tabSP1">
+<div class="extra-section service-package">
+<label class="extra-option service-package-title"><input type="checkbox" id="serviceLevel1" onchange="selectServiceLevel(1)"><span>Servicebeurt Niveau 1</span></label>
+<div class="service-package-items" id="serviceItems1">
+<label class="extra-option"><input type="checkbox" id="sp1Item1" onchange="updateServiceItem(1)"><span>Ketting gesmeerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item2" onchange="updateServiceItem(1)"><span>Alle bouten en moeren aangetrokken op juiste aandraaimoment</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item3" onchange="updateServiceItem(1)"><span>Remmen afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item4" onchange="updateServiceItem(1)"><span>Balhoofd afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item5" onchange="updateServiceItem(1)"><span>Trapas gecontroleerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item6" onchange="updateServiceItem(1)"><span>Frame schoongemaakt</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item7" onchange="updateServiceItem(1)"><span>Versnellingen afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp1Item8" onchange="updateServiceItem(1)"><span>Bandenspanning gecontroleerd</span></label>
 </div>
+</div>
+</div>
+<div class="work-panel" id="panelSP2" role="tabpanel" aria-labelledby="tabSP2" hidden>
+<div class="extra-section service-package">
+<label class="extra-option service-package-title"><input type="checkbox" id="serviceLevel2" onchange="selectServiceLevel(2)"><span>Servicebeurt Niveau 2</span></label>
+<div class="service-package-items" id="serviceItems2">
+<label class="extra-option"><input type="checkbox" id="sp2Item1" onchange="updateServiceItem(2)"><span>Aandrijving gedemonteerd en grondig gereinigd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item2" onchange="updateServiceItem(2)"><span>Bikewash inclusief wielen en banden</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item3" onchange="updateServiceItem(2)"><span>Wielen gericht daar waar noodzakelijk</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item4" onchange="updateServiceItem(2)"><span>Naven afgesteld daar waar noodzakelijk</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item5" onchange="updateServiceItem(2)"><span>Remmen gericht en afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item6" onchange="updateServiceItem(2)"><span>Derailleurhanger gericht</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item7" onchange="updateServiceItem(2)"><span>Derailleurs afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item8" onchange="updateServiceItem(2)"><span>Trapaslagers inspectie uitgevoerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item9" onchange="updateServiceItem(2)"><span>Balhoofd geïnspecteerd afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item10" onchange="updateServiceItem(2)"><span>Bandenspanning gecontroleerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp2Item11" onchange="updateServiceItem(2)"><span>Alle bouten en moeren aangetrokken op het juiste aandraaimoment</span></label>
+</div>
+</div>
+</div>
+<div class="work-panel" id="panelSP3" role="tabpanel" aria-labelledby="tabSP3" hidden>
+<div class="extra-section service-package">
+<label class="extra-option service-package-title"><input type="checkbox" id="serviceLevel3" onchange="selectServiceLevel(3)"><span>Servicebeurt Niveau 3</span></label>
+<div class="service-package-items" id="serviceItems3">
+<label class="extra-option"><input type="checkbox" id="sp3Item1" onchange="updateServiceItem(3)"><span>Aandrijving gedemonteerd en grondig gereinigd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item2" onchange="updateServiceItem(3)"><span>Bikewash inclusief wielen en banden</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item3" onchange="updateServiceItem(3)"><span>Wielen gericht daar waar noodzakelijk</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item4" onchange="updateServiceItem(3)"><span>Naven afgesteld daar waar noodzakelijk</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item5" onchange="updateServiceItem(3)"><span>Remmen gericht en afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item6" onchange="updateServiceItem(3)"><span>Derailleurhanger gericht</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item7" onchange="updateServiceItem(3)"><span>Derailleurs afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item8" onchange="updateServiceItem(3)"><span>Trapaslagers inspectie uitgevoerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item9" onchange="updateServiceItem(3)"><span>Balhoofd geïnspecteerd afgesteld</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item10" onchange="updateServiceItem(3)"><span>Bandenspanning gecontroleerd</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item11" onchange="updateServiceItem(3)"><span>Alle bouten en moeren aangetrokken op het juiste aandraaimoment</span></label>
+<label class="extra-option"><input type="checkbox" id="sp3Item12" onchange="updateServiceItem(3)"><span>Remleidingen ontlucht</span></label>
+</div>
+</div>
+</div>
+<div class="work-panel" id="panelMaintenance" role="tabpanel" aria-labelledby="tabMaintenance" hidden>
 <div class="extra-section"><div class="extra-section-title">Aandrijflijn</div>
 <label class="extra-option"><input type="checkbox" id="chainReplace" onchange="updatePreview()"><span>Ketting vervangen</span></label>
 <label class="extra-option"><input type="checkbox" id="chainTensioned" onchange="updatePreview()"><span>Ketting opgespannen en gesmeerd</span></label>
 <label class="extra-option"><input type="checkbox" id="cassetteReplace" onchange="updatePreview()"><span>Cassette vervangen</span></label>
 <label class="extra-option"><input type="checkbox" id="bottomBracketReplace" onchange="updatePreview()"><span>Trapas vervangen</span></label>
 <label class="extra-option"><input type="checkbox" id="sprocketReplace" onchange="updatePreview()"><span>Sprocket vervangen</span></label></div>
-<div class="extra-section"><div class="axle-grid"><div class="extra-section-title">Banden</div><div class="axle-heading">V</div><div class="axle-heading">A</div>
-<div>Binnenband</div><input type="checkbox" id="innerFront" onchange="updatePreview()"><input type="checkbox" id="innerRear" onchange="updatePreview()">
-<div>Buitenband</div><input type="checkbox" id="outerFront" onchange="updatePreview()"><input type="checkbox" id="outerRear" onchange="updatePreview()"></div></div>
-
-
-
-
-
 <div class="extra-section">
 
     <div class="axle-grid">
@@ -523,12 +574,9 @@ body {
     </label>
 
 </div>
-
-
-
-
-
-
+<div class="extra-section"><div class="axle-grid"><div class="extra-section-title">Banden</div><div class="axle-heading">V</div><div class="axle-heading">A</div>
+<div>Binnenband</div><input type="checkbox" id="innerFront" onchange="updatePreview()"><input type="checkbox" id="innerRear" onchange="updatePreview()">
+<div>Buitenband</div><input type="checkbox" id="outerFront" onchange="updatePreview()"><input type="checkbox" id="outerRear" onchange="updatePreview()"></div></div>
 </div>
 <div class="work-panel" id="panelCables" role="tabpanel" aria-labelledby="tabCables" hidden>
 <div class="extra-section"><div class="axle-grid">
@@ -710,31 +758,11 @@ function formatShortServiceDate(dateString) {
     return `${day}/${month}`;
 }
 
-const serviceLevel1Text = `Servicebeurt Niveau 1 uitgevoerd:
-- Ketting gesmeerd
-- Alle bouten en moeren aangetrokken op juiste aandraaimoment
-- Remmen afgesteld
-- Balhoofd afgesteld
-- Trapas gecontroleerd
-- Frame schoongemaakt
-- Versnellingen afgesteld
-- Bandenspanning gecontroleerd`;
-
-const serviceLevel2Text = `Servicebeurt Niveau 2 uitgevoerd:
-- Aandrijving gedemonteerd en grondig gereinigd
-- Bikewash inclusief wielen en banden
-- Wielen gericht daar waar noodzakelijk
-- Naven afgesteld daar waar noodzakelijk
-- Remmen gericht en afgesteld
-- Derailleurhanger gericht
-- Derailleurs afgesteld
-- Trapaslagers inspectie uitgevoerd
-- Balhoofd geïnspecteerd afgesteld
-- Bandenspanning gecontroleerd
-- Alle bouten en moeren aangetrokken op het juiste aandraaimoment`;
+const workTabs = ["SP1", "SP2", "SP3", "Maintenance", "Cables"];
+const serviceLevels = [1, 2, 3];
 
 function switchWorkTab(name) {
-    for (const tab of ["Maintenance", "Cables"]) {
+    for (const tab of workTabs) {
         const active = tab === name;
         document.getElementById("panel" + tab).hidden = !active;
         const button = document.getElementById("tab" + tab);
@@ -746,11 +774,47 @@ function switchWorkTab(name) {
 document.querySelector(".work-tabs").addEventListener("keydown", event => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const name = event.key === "Home" ? "Maintenance" : event.key === "End" ? "Cables" :
-        document.getElementById("tabMaintenance").getAttribute("aria-selected") === "true" ? "Cables" : "Maintenance";
+    const current = workTabs.findIndex(tab =>
+        document.getElementById("tab" + tab).getAttribute("aria-selected") === "true");
+    const next = event.key === "Home" ? 0 :
+        event.key === "End" ? workTabs.length - 1 :
+        (current + (event.key === "ArrowRight" ? 1 : -1) + workTabs.length) % workTabs.length;
+    const name = workTabs[next];
     switchWorkTab(name);
     document.getElementById("tab" + name).focus();
 });
+
+function getServiceItems(level) {
+    return [...document.querySelectorAll("#serviceItems" + level + " input[type=checkbox]")];
+}
+
+function setServiceItems(level, checked) {
+    getServiceItems(level).forEach(item => { item.checked = checked; });
+}
+
+function syncServiceMaster(level) {
+    const items = getServiceItems(level);
+    const count = items.filter(item => item.checked).length;
+    const master = document.getElementById("serviceLevel" + level);
+    master.checked = count === items.length;
+    master.indeterminate = count > 0 && count < items.length;
+    document.getElementById("tabSP" + level).dataset.packageSelected = String(count > 0);
+}
+
+function clearOtherServiceLevels(level) {
+    for (const other of serviceLevels) {
+        if (other !== level) {
+            setServiceItems(other, false);
+            syncServiceMaster(other);
+        }
+    }
+}
+
+function getServiceWorkLines(level) {
+    return getServiceItems(level)
+        .filter(item => item.checked)
+        .map(item => "- " + item.nextElementSibling.textContent);
+}
 
 function updateCableSelection(input) {
     if (input.id.includes("Outer") && input.checked) {
@@ -846,17 +910,18 @@ function getEbikeWorkLines() {
 }
 
 function selectServiceLevel(level) {
-    const level1 = document.getElementById("serviceLevel1");
-    const level2 = document.getElementById("serviceLevel2");
+    const master = document.getElementById("serviceLevel" + level);
+    setServiceItems(level, master.checked);
+    if (master.checked) clearOtherServiceLevels(level);
+    syncServiceMaster(level);
+    updatePreview();
+}
 
-    if (level === 1 && level1.checked) {
-        level2.checked = false;
+function updateServiceItem(level) {
+    if (getServiceItems(level).some(item => item.checked)) {
+        clearOtherServiceLevels(level);
     }
-
-    if (level === 2 && level2.checked) {
-        level1.checked = false;
-    }
-
+    syncServiceMaster(level);
     updatePreview();
 }
 
@@ -866,22 +931,20 @@ function updatePreview() {
     const shortDate = formatShortServiceDate(document.getElementById("serviceDate").value);
     const headerText = `${initials}${shortDate}`;
 
-    const sections = [];
-
     let previewText = headerText;
+    let serviceSelected = false;
 
-    if (document.getElementById("serviceLevel1").checked) {
-        previewText += (previewText ? "\n" : "") + serviceLevel1Text;
-    }
-
-    if (document.getElementById("serviceLevel2").checked) {
-        previewText += (previewText ? "\n" : "") + serviceLevel2Text;
+    for (const level of serviceLevels) {
+        const serviceLines = getServiceWorkLines(level);
+        if (serviceLines.length) {
+            serviceSelected = true;
+            previewText += (previewText ? "\n" : "") +
+                `Servicebeurt Niveau ${level} uitgevoerd:
+${serviceLines.join("\n")}`;
+        }
     }
 
     const extraLines = getExtraWorkLines();
-    const serviceSelected =
-        document.getElementById("serviceLevel1").checked ||
-        document.getElementById("serviceLevel2").checked;
 
     if (extraLines.length) {
         previewText += (previewText ? "\n\n" : "") + `Extra werkzaamheden of aandachtspunten:
@@ -1069,12 +1132,11 @@ function openDatePicker() {
     }
 }
 
-loadServiceSettings();
-
 document.querySelectorAll(".extra-options input[type=\'checkbox\']").forEach(option => {
     option.checked = false;
 });
-updateExtraWork();
+serviceLevels.forEach(syncServiceMaster);
+loadServiceSettings();
 
 switchMessageType();
 </script>
