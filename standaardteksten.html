@@ -828,11 +828,11 @@ function getExtraWorkLines() {
     }
 
     lines.push(...getCableWorkLines());
-    if (shifterFront.checked) lines.push("- Shifter voorzijde vervangen");
-    if (shifterRear.checked) lines.push("- Shifter achterzijde vervangen");
+    if (shifterFront.checked) lines.push("- Shifter Links vervangen");
+    if (shifterRear.checked) lines.push("- Shifter Rechts vervangen");
     if (stemReplace.checked) lines.push("- Stuurpen vervangen");
-    if (barTapeReplace.checked) lines.push("- Stuurlint vervangen");
-    if (gripsReplace.checked) lines.push("- Handvatten vervangen");
+    if (barTapeReplace.checked) lines.push("- Nieuwe stuurlint gemonteerd");
+    if (gripsReplace.checked) lines.push("- Nieuwe handvatten gemonteerd");
     if (bellInstall.checked) lines.push("- Nieuwe bel gemonteerd");
     if (document.getElementById("errorCodesCleared").checked) lines.push("- Foutcodes uit systeem verwijderd");
     if (document.getElementById("systemUpdated").checked) lines.push("- Systeemupdate uitgevoerd");
