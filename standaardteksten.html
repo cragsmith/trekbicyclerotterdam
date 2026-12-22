@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standaard Teksten Werkplaats</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<!-- VERSION 3.16 - SP1, SP2, SP3 en vijf tabs -->
+<!-- VERSION 3.17 - tabscheiding en extra werkzaamheden -->
 
 <style>
 body {
@@ -462,6 +462,18 @@ body {
 
 /* v3.16 — servicepakketten */
 .work-tabs button { min-width: 0; white-space: nowrap; font-size: 13px; }
+/* v3.17 — visuele scheiding servicepakketten / extra arbeid */
+.work-tabs #tabMaintenance { position: relative; margin-left: 8px; }
+.work-tabs #tabMaintenance::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    bottom: 3px;
+    left: -5px;
+    width: 1px;
+    background: #bdbdbd;
+    pointer-events: none;
+}
 .work-tabs button[data-package-selected="true"]::after {
     content: "✓"; color: var(--red); margin-left: 4px; font-size: 11px;
 }
@@ -947,8 +959,12 @@ ${serviceLines.join("\n")}`;
     const extraLines = getExtraWorkLines();
 
     if (extraLines.length) {
-        previewText += (previewText ? "\n\n" : "") + `Extra werkzaamheden of aandachtspunten:
+        if (serviceSelected) {
+            previewText += (previewText ? "\n\n" : "") + `Extra werkzaamheden of aandachtspunten:
 ${extraLines.join("\n")}`;
+        } else {
+            previewText += (previewText ? "\n" : "") + extraLines.join("\n");
+        }
     } else if (serviceSelected) {
         previewText += (previewText ? "\n\n" : "") + `Extra werkzaamheden of aandachtspunten:
 - `;
