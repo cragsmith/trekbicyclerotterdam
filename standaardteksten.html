@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standaard Teksten Werkplaats</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<!-- VERSION 3.12 - werkbon tabs en bekabeling -->
+<!-- VERSION 3.14 - E-bike -->
 
 <style>
 body {
@@ -489,7 +489,8 @@ body {
 <label class="extra-option"><input type="checkbox" id="chainReplace" onchange="updatePreview()"><span>Ketting vervangen</span></label>
 <label class="extra-option"><input type="checkbox" id="chainTensioned" onchange="updatePreview()"><span>Ketting opgespannen en gesmeerd</span></label>
 <label class="extra-option"><input type="checkbox" id="cassetteReplace" onchange="updatePreview()"><span>Cassette vervangen</span></label>
-<label class="extra-option"><input type="checkbox" id="bottomBracketReplace" onchange="updatePreview()"><span>Trapas vervangen</span></label></div>
+<label class="extra-option"><input type="checkbox" id="bottomBracketReplace" onchange="updatePreview()"><span>Trapas vervangen</span></label>
+<label class="extra-option"><input type="checkbox" id="sprocketReplace" onchange="updatePreview()"><span>Sprocket vervangen</span></label></div>
 <div class="extra-section"><div class="axle-grid"><div class="extra-section-title">Banden</div><div class="axle-heading">V</div><div class="axle-heading">A</div>
 <div>Binnenband</div><input type="checkbox" id="innerFront" onchange="updatePreview()"><input type="checkbox" id="innerRear" onchange="updatePreview()">
 <div>Buitenband</div><input type="checkbox" id="outerFront" onchange="updatePreview()"><input type="checkbox" id="outerRear" onchange="updatePreview()"></div></div>
@@ -537,6 +538,22 @@ body {
 <div>Rem binnenkabel</div><input type="checkbox" id="brakeInnerFront" aria-label="Rem binnenkabel V" onchange="updateCableSelection(this)"><input type="checkbox" id="brakeInnerRear" aria-label="Rem binnenkabel A" onchange="updateCableSelection(this)">
 <div>Rem kabelmantel</div><input type="checkbox" id="brakeOuterFront" aria-label="Rem kabelmantel V" onchange="updateCableSelection(this)"><input type="checkbox" id="brakeOuterRear" aria-label="Rem kabelmantel A" onchange="updateCableSelection(this)">
 </div></div>
+<div class="extra-section">
+<div class="axle-grid">
+<div class="extra-section-title">Cockpit</div><div class="axle-heading">V</div><div class="axle-heading">A</div>
+<div>Shifter vervangen</div><input type="checkbox" id="shifterFront" aria-label="Shifter V" onchange="updatePreview()"><input type="checkbox" id="shifterRear" aria-label="Shifter A" onchange="updatePreview()">
+</div>
+<label class="extra-option"><input type="checkbox" id="stemReplace" onchange="updatePreview()"><span>Stuurpen vervangen</span></label>
+<label class="extra-option"><input type="checkbox" id="barTapeReplace" onchange="updatePreview()"><span>Stuurlint vervangen</span></label>
+<label class="extra-option"><input type="checkbox" id="gripsReplace" onchange="updatePreview()"><span>Handvatten vervangen</span></label>
+<label class="extra-option"><input type="checkbox" id="bellInstall" onchange="updatePreview()"><span>Nieuwe bel gemonteerd</span></label>
+</div>
+<div class="extra-section">
+<div class="extra-section-title">E-bike</div>
+<label class="extra-option"><input type="checkbox" id="errorCodesCleared" onchange="updatePreview()"><span>Foutcodes uit systeem verwijderd</span></label>
+<label class="extra-option"><input type="checkbox" id="systemUpdated" onchange="updatePreview()"><span>Systeemupdate uitgevoerd</span></label>
+<label class="extra-option"><input type="checkbox" id="maintenanceIntervalSet" onchange="updatePreview()"><span>Onderhoudsinterval ingesteld</span></label>
+</div>
 </div>
 </div>
 <button class="reset-button" onclick="location.reload()">↻ Reset pagina</button>
@@ -756,8 +773,8 @@ function getCableWorkLines() {
             const both = side === "Both";
             const parts = level === 2 ? (both ? "binnenkabels en kabelmantels" : "binnenkabel en kabelmantel") : "binnenkabel";
             const position = shift ? (both ? "voor én achterderailleur" : side === "Front" ? "voorderailleur" : "achterderailleur") : (both ? "voor- en achterrem" : side === "Front" ? "voorrem" : "achterrem");
-            const adjustment = shift ? (both ? "derailleurs" : "derailleur") : (both ? "remmen" : "rem");
-            lines.push(`- ${prefix} ${parts} vervangen ${position}, ${adjustment} afgesteld.`);
+            const adjustment = shift ? "" : (both ? ", remmen afgesteld" : ", rem afgesteld");
+            lines.push(`- ${prefix} ${parts} vervangen ${position}${adjustment}.`);
         };
         if (front && front === rear) add(front, "Both");
         else {
@@ -775,6 +792,7 @@ function getExtraWorkLines() {
     if (chainTensioned.checked) lines.push("- Ketting opgespannen en gesmeerd");
     if (cassetteReplace.checked) lines.push("- Cassette vervangen");
     if (bottomBracketReplace.checked) lines.push("- Trapas vervangen");
+    if (sprocketReplace.checked) lines.push("- Sprocket vervangen");
 
     const of = outerFront.checked, or = outerRear.checked;
     const inf = innerFront.checked, inr = innerRear.checked;
@@ -810,6 +828,15 @@ function getExtraWorkLines() {
     }
 
     lines.push(...getCableWorkLines());
+    if (shifterFront.checked) lines.push("- Shifter voorzijde vervangen");
+    if (shifterRear.checked) lines.push("- Shifter achterzijde vervangen");
+    if (stemReplace.checked) lines.push("- Stuurpen vervangen");
+    if (barTapeReplace.checked) lines.push("- Stuurlint vervangen");
+    if (gripsReplace.checked) lines.push("- Handvatten vervangen");
+    if (bellInstall.checked) lines.push("- Nieuwe bel gemonteerd");
+    if (document.getElementById("errorCodesCleared").checked) lines.push("- Foutcodes uit systeem verwijderd");
+    if (document.getElementById("systemUpdated").checked) lines.push("- Systeemupdate uitgevoerd");
+    if (document.getElementById("maintenanceIntervalSet").checked) lines.push("- Onderhoudsinterval ingesteld");
     return lines;
 }
 
