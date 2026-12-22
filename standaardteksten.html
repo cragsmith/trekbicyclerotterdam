@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Standaard Teksten Werkplaats</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<!-- VERSION 3.14 - E-bike -->
+<!-- VERSION 3.15 - E-bike aparte sectie -->
 
 <style>
 body {
@@ -834,6 +834,11 @@ function getExtraWorkLines() {
     if (barTapeReplace.checked) lines.push("- Nieuwe stuurlint gemonteerd");
     if (gripsReplace.checked) lines.push("- Nieuwe handvatten gemonteerd");
     if (bellInstall.checked) lines.push("- Nieuwe bel gemonteerd");
+    return lines;
+}
+
+function getEbikeWorkLines() {
+    const lines = [];
     if (document.getElementById("errorCodesCleared").checked) lines.push("- Foutcodes uit systeem verwijderd");
     if (document.getElementById("systemUpdated").checked) lines.push("- Systeemupdate uitgevoerd");
     if (document.getElementById("maintenanceIntervalSet").checked) lines.push("- Onderhoudsinterval ingesteld");
@@ -884,6 +889,12 @@ ${extraLines.join("\n")}`;
     } else if (serviceSelected) {
         previewText += (previewText ? "\n\n" : "") + `Extra werkzaamheden of aandachtspunten:
 - `;
+    }
+
+    const ebikeLines = getEbikeWorkLines();
+    if (ebikeLines.length) {
+        previewText += (previewText ? "\n\n" : "") + `E-bike:
+${ebikeLines.join("\n")}`;
     }
 
     preview.innerText = previewText;
